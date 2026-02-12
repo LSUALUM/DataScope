@@ -1,0 +1,43 @@
+[project]
+name = "datascope"
+version = "0.1.0"
+description = "Natural language data exploration agent"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "langchain>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+    "langgraph>=0.2.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy[aiosqlite]>=2.0.0",
+    "sqlglot>=26.0.0",
+    "pydantic-settings>=2.6.0",
+    "websockets>=14.0",
+    "aiosqlite>=0.20.0",
+    "langchain-openai>=0.3.0",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "asyncpg>=0.30.0",
+    "psycopg2-binary>=2.9.0",
+]
+anthropic = [
+    "langchain-anthropic>=0.3.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend", "mcp_server"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
